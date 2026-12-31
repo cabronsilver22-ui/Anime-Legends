@@ -25,3 +25,7 @@ shape = SubResource("FloorShape")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
 
 mesh = BoxMesh.new()
+
+[ext_resource type="PackedScene" path="res://scenes/MobileHUD.tscn" id="2"]
+
+[node name="MobileHUD" parent="." instance=ExtResource("2")]
