@@ -1,57 +1,13 @@
 
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="1_player"]
 [ext_resource type="Script" path="res://Scripts/combat.gd" id="2_combat"]
+[ext_resource type="PackedScene" path="res://anime-style-boy-character.glb" id="3_model"]
 
 [sub_resource type="CapsuleShape3D" id="PlayerShape"]
-radius = 0.45
+radius = 0.35
 height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="Skin"]
-albedo_color = Color(0.95, 0.72, 0.62, 1)
-
-[sub_resource type="StandardMaterial3D" id="WhiteHair"]
-albedo_color = Color(0.95, 0.97, 1, 1)
-metallic = 0.15
-roughness = 0.35
-
-[sub_resource type="StandardMaterial3D" id="BlackOutfit"]
-albedo_color = Color(0.035, 0.045, 0.09, 1)
-metallic = 0.25
-
-[sub_resource type="StandardMaterial3D" id="BlueEyes"]
-albedo_color = Color(0.05, 0.55, 1, 1)
-emission_enabled = true
-emission = Color(0.05, 0.3, 1, 1)
-emission_energy_multiplier = 1.5
-
-[sub_resource type="CapsuleMesh" id="TorsoMesh"]
-radius = 0.32
-height = 0.85
-
-[sub_resource type="SphereMesh" id="HeadMesh"]
-radius = 0.31
-height = 0.62
-
-[sub_resource type="SphereMesh" id="HairMesh"]
-radius = 0.34
-height = 0.48
-
-[sub_resource type="CapsuleMesh" id="HairSpike"]
-radius = 0.105
-height = 0.48
-
-[sub_resource type="CapsuleMesh" id="LimbMesh"]
-radius = 0.13
-height = 0.68
-
-[sub_resource type="SphereMesh" id="EyeMesh"]
-radius = 0.047
-height = 0.09
-
-[sub_resource type="BoxMesh" id="BootMesh"]
-size = Vector3(0.32, 0.18, 0.42)
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_player")
@@ -59,82 +15,8 @@ script = ExtResource("1_player")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("PlayerShape")
 
-[node name="CharacterVisual" type="Node3D" parent="."]
-
-[node name="Torso" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(0, 1.12, 0)
-mesh = SubResource("TorsoMesh")
-material_override = SubResource("BlackOutfit")
-
-[node name="Head" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(0, 1.73, 0)
-mesh = SubResource("HeadMesh")
-material_override = SubResource("Skin")
-
-[node name="Hair" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(0, 1.99, 0.015)
-mesh = SubResource("HairMesh")
-material_override = SubResource("WhiteHair")
-
-[node name="HairSpike1" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(0, 2.23, -0.04)
-rotation = Vector3(0, 0, -0.12)
-mesh = SubResource("HairSpike")
-material_override = SubResource("WhiteHair")
-
-[node name="HairSpike2" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(-0.19, 2.13, 0)
-rotation = Vector3(0, 0, 0.65)
-mesh = SubResource("HairSpike")
-material_override = SubResource("WhiteHair")
-
-[node name="HairSpike3" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(0.19, 2.13, 0)
-rotation = Vector3(0, 0, -0.65)
-mesh = SubResource("HairSpike")
-material_override = SubResource("WhiteHair")
-
-[node name="LeftEye" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(-0.115, 1.77, -0.278)
-mesh = SubResource("EyeMesh")
-material_override = SubResource("BlueEyes")
-
-[node name="RightEye" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(0.115, 1.77, -0.278)
-mesh = SubResource("EyeMesh")
-material_override = SubResource("BlueEyes")
-
-[node name="LeftArm" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(-0.39, 1.12, 0)
-rotation = Vector3(0, 0, -0.12)
-mesh = SubResource("LimbMesh")
-material_override = SubResource("BlackOutfit")
-
-[node name="RightArm" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(0.39, 1.12, 0)
-rotation = Vector3(0, 0, 0.12)
-mesh = SubResource("LimbMesh")
-material_override = SubResource("BlackOutfit")
-
-[node name="LeftLeg" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(-0.17, 0.46, 0)
-mesh = SubResource("LimbMesh")
-material_override = SubResource("BlackOutfit")
-
-[node name="RightLeg" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(0.17, 0.46, 0)
-mesh = SubResource("LimbMesh")
-material_override = SubResource("BlackOutfit")
-
-[node name="LeftBoot" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(-0.17, 0.12, -0.07)
-mesh = SubResource("BootMesh")
-material_override = SubResource("BlackOutfit")
-
-[node name="RightBoot" type="MeshInstance3D" parent="CharacterVisual"]
-position = Vector3(0.17, 0.12, -0.07)
-mesh = SubResource("BootMesh")
-material_override = SubResource("BlackOutfit")
+[node name="AnimeModel" parent="." instance=ExtResource("3_model")]
+position = Vector3(0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="."]
 position = Vector3(0, 3.5, 7)
